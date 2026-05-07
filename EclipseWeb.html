@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE | Official Horror Game</title>
+    <!-- Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+</head>
+
+<body class="crt">
+    <!-- Initial Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <h1 class="loader-title">ECLIPSE</h1>
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="loader-text">SYSTEM LOADING...</p>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bg-music" autoplay loop src="assets/audio.m4a"></audio>
+    <button id="audio-toggle" class="audio-btn">[AUDIO: ON]</button>
+    <nav>
+        <a href="#" class="logo">
+            <img src="assets/Untitled46_20260505235623.png" alt="Icon" class="nav-icon" width="40px" height="40px">
+            ECLIPSE
+        </a>
+        <div class="nav-links">
+            <a href="#about">STORY</a>
+            <a href="#characters">CHARACTERS</a>
+            <a href="#features">FEATURES</a>
+            <a href="gallery.html">GALLERY</a>
+        </div>
+        <button class="btn-buy">OUT NOW</button>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="subtitle">THE WORLD HAS ALREADY ENDED...</p>
+            <button class="btn-buy">INVESTIGATE</button>
+        </div>
+    </header>
+
+    <section id="about" class="about-section">
+        <div class="dialogue-box">
+            <div class="speaker-name">UNKNOWN</div>
+            <p id="typewriter">...</p>
+        </div>
+    </section>
+
+    <section id="characters" class="characters-section">
+        <h2 class="section-title">SUBJECT_FILES</h2>
+        <div class="char-container">
+            <!-- Large Character Display -->
+            <div class="char-display">
+                <div class="char-image-placeholder" id="char-image">
+                    <img src="assets/Axel.png" alt="Axel Hernandez" class="char-img" id="char-img-main">
+                    <div class="scan-line"></div>
+                    <span id="char-image-text">SUBJECT 01</span>
+                </div>
+                <div class="char-info">
+                    <h3 id="char-name" class="char-name">Axel Hernandez</h3>
+                    <div class="dialogue-box char-desc-box">
+                        <p id="char-desc">Quiet and an oucast in School. He and Mari are childhood friends. He likes
+                            listen to rock music and playing videogames.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Character Selection Menu -->
+            <div class="char-selector">
+                <button class="char-btn active" data-index="0">01</button>
+                <button class="char-btn" data-index="1">02</button>
+                <button class="char-btn" data-index="2">03</button>
+                <button class="char-btn" data-index="3">04</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section">
+        <h2 class="section-title">SYSTEM_CORRUPT</h2>
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="image-placeholder">
+                    <div class="scan-line"></div>
+                    <span>ERR: MEMORY_NOT_FOUND</span>
+                </div>
+                <h3 class="feature-title">EXPLORE THE VOID</h3>
+                <p class="feature-text">Navigate through meticulously crafted pixel-art environments. Uncover the truth
+                    hidden in the static.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="image-placeholder">
+                    <div class="scan-line"></div>
+                    <span>ERR: FILE_CORRUPTED</span>
+                </div>
+                <h3 class="feature-title">SOLVE THE MYSTERY</h3>
+                <p class="feature-text">Interact with a world that doesn't want to be understood. Classic
+                    point-and-click mechanics with a dark twist.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="image-placeholder">
+                    <div class="scan-line"></div>
+                    <span>ERR: ENTITY_APPROACHING</span>
+                </div>
+                <h3 class="feature-title">SURVIVE THE NIGHT</h3>
+                <p class="feature-text">You are never alone. Manage your limited resources and hide from what lurks in
+                    the shadows.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="image-placeholder">
+                    <div class="scan-line"></div>
+                    <span>ERR: DATA_LOST</span>
+                </div>
+                <h3 class="feature-title">MULTIPLE ENDINGS</h3>
+                <p class="feature-text">Every choice fragments the timeline. Will you find the light, or succumb to the
+                    eclipse?</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">TWITTER</a>
+            <a href="#">DISCORD</a>
+            <a href="#">Instagram</a>
+        </div>
+        <p class="copyright">© 2026 POLYCHROMA PIXELS. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // Simple typewriter effect for the dialogue box
+        const text = "In a world where adults have turned into monsters, we’ll find out how will these kids survive while fending off the monsters and unfold the mystery behind these events.";
+        let i = 0;
+        const speed = 50;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML = text.substring(0, i + 1) + '<span style="opacity: 0.5">_</span>';
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                document.getElementById("typewriter").innerHTML = text;
+            }
+        }
+
+        // Start typing effect when scrolling into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    typeWriter();
+                    observer.disconnect();
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.dialogue-box'));
+
+        // Characters Data
+        const characters = [
+            { id: '01', name: 'Axel Hernandez', img: 'assets/Axel.png', desc: 'Quiet and an outcast in School. He and Mari are childhood friends. He likes to listen to rock music and play videogames.' },
+            { id: '02', name: 'Mari Gonzales', img: 'assets/Mari.png', desc: "Lively and outgoing. She loves to help people and is very emotional." },
+            { id: '03', name: 'Kiara Reeves', img: 'assets/Kiara.png', desc: 'Quiet but observant. She knows the safe paths through the static anomalies. Her warnings are the only thing keeping the group alive.' },
+            { id: '04', name: 'Caleb Anderson ', img: 'assets/Caleb.png', desc: 'Team Leader of the group. Smart, brave and athletic. Armed with a baseball bat he helps the group survive the apocalypse.' }
+        ];
+
+        const charBtns = document.querySelectorAll('.char-btn');
+        const charName = document.getElementById('char-name');
+        const charDesc = document.getElementById('char-desc');
+        const charImageText = document.getElementById('char-image-text');
+        const charImgMain = document.getElementById('char-img-main');
+
+        charBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class
+                charBtns.forEach(b => b.classList.remove('active'));
+                // Add active class
+                btn.classList.add('active');
+
+                // Update content
+                const index = btn.getAttribute('data-index');
+                const char = characters[index];
+
+                // Add a quick glitch effect by temporarily hiding
+                charName.style.opacity = '0';
+                charDesc.style.opacity = '0';
+                charImageText.style.opacity = '0';
+                charImgMain.style.opacity = '0';
+                
+                setTimeout(() => {
+                    charName.innerText = char.name;
+                    charDesc.innerHTML = char.desc;
+                    charImageText.innerText = 'SUBJECT ' + char.id;
+                    charImgMain.src = char.img;
+                    charImgMain.alt = char.name;
+                    
+                    charName.style.opacity = '1';
+                    charDesc.style.opacity = '1';
+                    charImageText.style.opacity = '1';
+                    charImgMain.style.opacity = '1';
+                }, 150);
+            });
+        });
+
+        // Audio Toggle Logic
+        const bgMusic = document.getElementById('bg-music');
+        const audioToggle = document.getElementById('audio-toggle');
+
+        // Handle the toggle click
+        audioToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                audioToggle.innerText = '[AUDIO: ON]';
+            } else {
+                bgMusic.pause();
+                audioToggle.innerText = '[AUDIO: OFF]';
+            }
+        });
+
+        // Check if browser blocked the initial autoplay
+        document.addEventListener('DOMContentLoaded', () => {
+            let playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Autoplay started!
+                    audioToggle.innerText = '[AUDIO: ON]';
+                }).catch(error => {
+                    // Autoplay was prevented.
+                    audioToggle.innerText = '[AUDIO: OFF]';
+                });
+            }
+        });
+
+        // Loading Screen Logic
+        window.addEventListener('load', () => {
+            // Keep the loading screen visible for a moment before fading out
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('fade-out');
+                    // Remove from DOM after fade transition completes
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 1000);
+                }
+            }, 1500); // 1.5 seconds loading simulation
+        });
+    </script>
+</body>
+
+</html>

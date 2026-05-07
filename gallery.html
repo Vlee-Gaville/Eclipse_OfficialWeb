@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE | Gallery</title>
+    <!-- Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+</head>
+
+<body class="crt">
+    <!-- Background Audio -->
+    <audio id="bg-music" autoplay loop src="assets/audio.m4a"></audio>
+    <button id="audio-toggle" class="audio-btn">[AUDIO: ON]</button>
+    
+    <nav>
+        <a href="EclipseWeb.html" class="logo">
+            <img src="assets/Untitled46_20260505235623.png" alt="Icon" class="nav-icon" width="40px" height="40px">
+            ECLIPSE
+        </a>
+        <div class="nav-links">
+            <a href="EclipseWeb.html#about">STORY</a>
+            <a href="EclipseWeb.html#characters">CHARACTERS</a>
+            <a href="EclipseWeb.html#features">FEATURES</a>
+            <a href="gallery.html" style="color: var(--accent-red);">GALLERY</a>
+        </div>
+        <button class="btn-buy" onclick="window.location.href='EclipseWeb.html'">BACK TO GAME</button>
+    </nav>
+
+    <main class="gallery-section">
+        <h2 class="section-title">EVIDENCE_GALLERY</h2>
+        
+        <!-- Add your images inside these gallery-item divs! -->
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <!-- Example of how to add an image: -->
+                <!-- <img src="assets/your-image-1.png" alt="Gallery Image"> -->
+                <span class="gallery-placeholder">INSERT_IMAGE_HERE</span>
+            </div>
+
+            <div class="gallery-item">
+                <span class="gallery-placeholder">INSERT_IMAGE_HERE</span>
+            </div>
+
+            <div class="gallery-item">
+                <span class="gallery-placeholder">INSERT_IMAGE_HERE</span>
+            </div>
+
+            <div class="gallery-item">
+                <span class="gallery-placeholder">INSERT_IMAGE_HERE</span>
+            </div>
+            
+            <div class="gallery-item">
+                <span class="gallery-placeholder">INSERT_IMAGE_HERE</span>
+            </div>
+
+            <div class="gallery-item">
+                <span class="gallery-placeholder">INSERT_IMAGE_HERE</span>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">TWITTER</a>
+            <a href="#">DISCORD</a>
+            <a href="#">Instagram</a>
+        </div>
+        <p class="copyright">© 2026 POLYCHROMA PIXELS. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // Audio Toggle Logic
+        const bgMusic = document.getElementById('bg-music');
+        const audioToggle = document.getElementById('audio-toggle');
+
+        // Handle the toggle click
+        audioToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                audioToggle.innerText = '[AUDIO: ON]';
+            } else {
+                bgMusic.pause();
+                audioToggle.innerText = '[AUDIO: OFF]';
+            }
+        });
+
+        // Check if browser blocked the initial autoplay
+        document.addEventListener('DOMContentLoaded', () => {
+            let playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Autoplay started!
+                    audioToggle.innerText = '[AUDIO: ON]';
+                }).catch(error => {
+                    // Autoplay was prevented.
+                    audioToggle.innerText = '[AUDIO: OFF]';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
